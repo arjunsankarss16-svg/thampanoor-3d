@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Thampanoor in 3D</title>
+<meta name="description" content="A realistic 3D model of the infrastructure at Thampanoor, Thiruvananthapuram: railway tracks, platforms, foot overbridges and trains, the KSRTC bus terminal, the flyover, roads, manholes, storm drains, sewers, water mains, cables and the Amayizhanchan thodu. Switch on the underground view and click any item for its details. Also called a digital twin or city model.">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&family=Anek+Latin:wght@400;500;600;700&family=Anek+Malayalam:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--paper:#f7f4ee;--bg:#f7f4ee;--ink:#10213f;--soft:#56627a;--line:#10213f24;--red:#a3122a;--water:#0b6b7d;--hot:#a3122a;--field:transparent;--sh:0 1px 2px #10213f2e,0 12px 34px #10213f2b}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden}
+body{background:#cfdbe2;color:var(--ink);font:15px/1.45 "Inter Tight",system-ui,sans-serif}
+#stage,#stage canvas{position:absolute;inset:0;display:block}#stage canvas{outline-offset:-3px}
+#pins{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.pin{position:absolute;left:0;top:0;pointer-events:auto;border:0;border-radius:9px;min-height:32px;padding:5px 11px;background:#f7f4eef2;color:#10213f;font:500 13px/1.2 "Inter Tight",system-ui,sans-serif;box-shadow:0 2px 8px #0005;cursor:pointer;white-space:nowrap}
+.pin.s1{background:#ffd08a}.pin.s2{background:var(--red);color:#fff}
+#top{position:absolute;left:28px;top:22px;color:var(--ink);text-shadow:0 0 12px #f7f4eecc;pointer-events:none;max-width:min(46vw,520px)}.night #top{color:var(--paper);text-shadow:0 1px 10px #000a}
+h1{margin:0;font:400 clamp(32px,3.6vw,44px)/1.04 "Instrument Serif",Georgia,serif;letter-spacing:-.01em}#top p{margin:6px 0 0;font-size:14px}
+button{font:500 15px/1.2 "Inter Tight",system-ui,sans-serif;min-height:44px;border-radius:9px;border:0;background:none;color:var(--ink);padding:0 14px;cursor:pointer;white-space:nowrap}button:hover{background:#10213f12}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#right{position:absolute;right:22px;top:22px;display:flex;flex-direction:column;align-items:flex-end;gap:8px}.panel,#light,#bar{background:var(--paper);border-radius:14px;box-shadow:var(--sh)}#light{display:flex;padding:4px}#side{display:flex;gap:6px}#side button{background:var(--paper);box-shadow:0 1px 2px #10213f2e}#side button[aria-pressed=true]{background:var(--ink)}
+:focus-visible{outline:3px solid var(--water);outline-offset:2px}
+#bar{position:absolute;left:50%;transform:translateX(-50%);bottom:22px;max-width:min(1080px,calc(100% - 24px));padding:5px;display:flex;align-items:center;gap:6px}
+#here,#map,#pad,#stops{display:none}.walk #views,.walk #tags{display:none}.walk #here{display:block;position:absolute;left:28px;top:80px;background:var(--bg);border-radius:8px;padding:8px 14px;font-weight:600;font-size:18px;box-shadow:0 2px 10px #0004}.walk #map{display:block;position:absolute;right:16px;bottom:92px;width:200px;height:200px;border-radius:12px;box-shadow:0 4px 18px #0006;cursor:pointer;border:3px solid var(--bg)}
+#cap{position:absolute;left:50%;bottom:92px;transform:translateX(-50%);width:min(560px,calc(100vw - 480px));background:var(--bg);border-radius:12px;padding:14px 18px;box-shadow:0 6px 28px #0005}#cap p{margin:4px 0 8px;font-size:17px}#capR{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:14px}
+#pad{width:120px;height:120px;border-radius:50%;background:#fff6;border:2px solid #fffc;position:absolute;left:18px;bottom:90px;touch-action:none}#nub{position:absolute;left:35px;top:35px;width:46px;height:46px;border-radius:50%;background:#fffd}@media(pointer:coarse){.walk #pad{display:block}}.walk #stage{touch-action:none}.walk canvas{outline:none}
+#walk{flex:none;background:var(--water);color:#fff}#walk[aria-pressed=true]{background:var(--ink)}
+.walk #stops{display:flex}#views,#stops{min-width:0;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}#stops{display:none}.walk #stops{display:flex}.walk #views{display:none}#views button,#stops button{flex:none}#tour{background:var(--water);color:#fff}
+#key button{min-height:32px;padding:3px 9px;font-size:14px;display:flex;align-items:center;background:none;color:var(--ink)}#key button[aria-pressed=false]{opacity:.45;text-decoration:line-through}
+#info{position:absolute;right:22px;top:136px;width:330px;max-height:calc(100% - 230px);overflow-y:auto;background:var(--bg);border-radius:12px;box-shadow:0 6px 28px #0005;padding:16px 18px}
+#info h2{margin:0 40px 2px 0;font-size:22px;line-height:1.15}#close{position:absolute;right:8px;top:8px;width:44px;padding:0;background:none;border:0;font-size:22px}
+.soft{color:var(--soft);font-size:14px}.big{font-size:32px;font-weight:700;line-height:1.1;margin-top:10px;font-variant-numeric:tabular-nums}
+dl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:4px 14px;margin:12px 0 0;padding-top:10px;border-top:1px solid var(--line)}dt{color:var(--soft)}dd{margin:0}
+.warn{color:var(--hot);font-weight:600;margin:8px 0 0}a{color:var(--water)}
+#key{position:absolute;left:22px;bottom:92px;background:var(--bg);border-radius:8px;padding:8px 12px;font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px}#key i{display:inline-block;width:18px;height:6px;border-radius:3px;margin-right:6px;vertical-align:middle}
+#msg{position:absolute;inset:0;display:grid;place-content:center;text-align:center;padding:24px;background:#f7f4ee;color:#10213f;font:400 28px/1.2 "Instrument Serif",Georgia,serif}
+#info ul{padding-left:18px;margin:10px 0}#info li{margin:6px 0}
+@media(max-width:760px){#top{left:16px;top:14px;max-width:80vw}#right{left:8px;right:8px;top:auto;bottom:74px;flex-direction:row;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none}#light,#side{flex:none}#light button,#side button{padding:0 10px;font-size:14px}#bar{bottom:12px;width:calc(100% - 16px);max-width:none}.walk #right{display:none}#info{left:8px;right:8px;top:auto;bottom:134px;width:auto;max-height:42%}#key{bottom:134px;left:8px;right:8px}.walk #map{width:120px;height:120px;bottom:auto;top:16px;right:10px}#cap{left:10px;right:10px;bottom:220px;width:auto;transform:none}.walk #here{left:12px;top:60px;font-size:16px;max-width:58vw}.pin{font-size:12px;padding:4px 8px}}
+#cut{position:absolute;right:22px;top:128px;width:300px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}#cut[hidden]{display:none}#cutM{display:flex;gap:4px}#cutM button{flex:1;padding:0 6px;font-size:14px}#cut label{font-size:14px;display:flex;justify-content:space-between}#cutV{width:100%;height:28px;accent-color:var(--water)}.walk #cut{display:none}@media(max-width:760px){#cut{right:8px;left:8px;top:auto;bottom:128px;width:auto}}
+</style></head><body>
+<div id="stage"></div><div id="pins"></div>
+<div id="top"><h1>Thampanoor <span lang="ml" style="font:700 .72em 'Anek Malayalam','Anek Latin',sans-serif">തമ്പാനൂർ</span></h1><p id="sum"></p></div>
+<div id="cut" class="panel" hidden><div id="cutM" role="group" aria-label="Kind of cut"><button data-m="top" aria-pressed="true">From top</button><button data-m="side" aria-pressed="false">From front</button><button data-m="apart" aria-pressed="false">Floors apart</button></div><label for="cutV"><span id="cutN"></span><b id="cutT"></b></label><input id="cutV" type="range"></div>
+<div id="key" hidden></div>
+<div id="here"></div><canvas id="map" width="360" height="360" role="img" aria-label="Plan of the area around you. Click a place to go there."></canvas>
+<div id="pad" aria-hidden="true"><i id="nub"></i></div>
+<div id="cap" role="status" hidden><b id="capN"></b><p id="capT"></p><div id="capR"><span id="capS"></span><button id="next" hidden>Next stop</button></div></div>
+<div id="info" hidden><button id="close" aria-label="Close">×</button><h2 id="iN"></h2><div class="soft" id="iT"></div><div class="big" id="iV"></div><div class="soft" id="iVn"></div><p class="warn" id="iW" hidden></p><dl id="iR"></dl><div id="iX"></div></div>
+<div id="right"><div id="light" role="group" aria-label="Time of day"><button data-h="7.05" aria-pressed="false">Dawn</button><button data-h="9.6" aria-pressed="true">Day</button><button data-h="17.5" aria-pressed="false">Sunset</button><button data-h="19.4" aria-pressed="false">Night</button></div><div id="side"><button id="under" aria-pressed="false">Underground</button><button id="tags" aria-pressed="false">Labels</button><button id="traffic" aria-pressed="true">Vehicles</button><button id="cutB" aria-pressed="false">Cutaway</button><button id="studio" aria-pressed="false">Studio</button></div></div>
+<div id="bar"><button id="walk" aria-pressed="false">Walk through</button><div id="views"></div><div id="stops"></div></div>
+<div id="msg">Building Thampanoor in 3D…</div>
+<script>setTimeout(function () { var m = document.getElementById("msg"); if (m && !window.THREE) m.textContent = "The 3D library did not load. Check the internet connection and reload."; }, 25000);</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+import * as three from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+window.THREE = { ...three, OrbitControls, EffectComposer, RenderPass, GTAOPass, UnrealBloomPass, OutputPass };
+for (const f of ['tex', 'world', 'levels', 'terminal', 'station', 'entrances', 'nature', 'stationside', 'temple', 'covers', 'bridge', 'interior', 'facilities', 'trackside', 'infra', 'area', 'busbay', 'front', 'street', 'studio', 'cutaway', 'walk', 'finish', 'real']) { const s = document.createElement('script'); s.src = f + '.js'; s.async = false; document.body.append(s); }
+</script>
+</body></html>
